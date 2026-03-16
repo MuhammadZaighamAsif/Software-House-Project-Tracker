@@ -3,7 +3,11 @@ import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/login';
 import Register from './pages/register';
+import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboard from './pages/admin-dashboard';
+import AdminProjectsPage from './pages/admin-projects';
+import AdminDevelopersPage from './pages/admin-developers';
+import AdminTasksPage from './pages/admin-tasks';
 import DeveloperDashboard from './pages/developer-dashboard';
 
 const HomeRedirect = () => {
@@ -30,10 +34,15 @@ function App() {
         path="/admin"
         element={
           <ProtectedRoute allowedRoles={['admin']}>
-            <AdminDashboard />
+            <AdminLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<AdminDashboard />} />
+        <Route path="projects" element={<AdminProjectsPage />} />
+        <Route path="developers" element={<AdminDevelopersPage />} />
+        <Route path="tasks" element={<AdminTasksPage />} />
+      </Route>
       <Route
         path="/developer"
         element={

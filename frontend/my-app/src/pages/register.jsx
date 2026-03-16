@@ -35,11 +35,11 @@ const Register = () => {
   };
 
   return (
-    <section className="min-h-screen bg-neutral-200 py-8 dark:bg-neutral-700">
+    <section className="auth-shell min-h-screen py-8">
       <div className="container mx-auto h-full p-4 md:p-10">
-        <div className="flex h-full flex-wrap items-center justify-center text-neutral-800 dark:text-neutral-200">
+        <div className="flex h-full flex-wrap items-center justify-center text-neutral-800">
           <div className="w-full lg:w-11/12">
-            <div className="block rounded-lg bg-white shadow-lg dark:bg-neutral-800">
+            <div className="block rounded-lg bg-white shadow-lg">
               <div className="lg:flex lg:flex-wrap">
                 <div className="px-4 md:px-0 lg:w-6/12">
                   <div className="md:mx-6 md:p-12">
@@ -58,7 +58,7 @@ const Register = () => {
                         value={formData.name}
                         onChange={onChange}
                         placeholder="Full Name"
-                        className="mb-4 w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-red-400"
+                        className="input-shell mb-4 w-full bg-white px-3 py-2 text-sm outline-none"
                         required
                       />
                       <input
@@ -67,7 +67,7 @@ const Register = () => {
                         value={formData.email}
                         onChange={onChange}
                         placeholder="Email"
-                        className="mb-4 w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-red-400"
+                        className="input-shell mb-4 w-full bg-white px-3 py-2 text-sm outline-none"
                         required
                       />
                       <input
@@ -76,7 +76,7 @@ const Register = () => {
                         value={formData.password}
                         onChange={onChange}
                         placeholder="Password"
-                        className="mb-4 w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-red-400"
+                        className="input-shell mb-4 w-full bg-white px-3 py-2 text-sm outline-none"
                         required
                         minLength={6}
                       />
@@ -84,7 +84,7 @@ const Register = () => {
                         name="role"
                         value={formData.role}
                         onChange={onChange}
-                        className="mb-4 w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-red-400"
+                        className="input-shell mb-4 w-full bg-white px-3 py-2 text-sm outline-none"
                       >
                         <option value="developer">Developer</option>
                         <option value="admin">Admin</option>
@@ -96,8 +96,7 @@ const Register = () => {
                         <button
                           type="submit"
                           disabled={loading}
-                          className="mb-3 inline-block w-full rounded px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_rgba(0,0,0,0.2)] transition duration-150 ease-in-out hover:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)] focus:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)] focus:outline-none focus:ring-0 active:shadow-[0_8px_9px_-4px_rgba(0,0,0,0.1),0_4px_18px_0_rgba(0,0,0,0.2)] disabled:opacity-70"
-                          style={{ background: 'linear-gradient(to right, #ee7724, #d8363a, #dd3675, #b44593)' }}
+                          className="brand-btn mb-3 inline-block w-full rounded px-6 pb-2 pt-2.5 text-xs font-semibold uppercase leading-normal disabled:opacity-70"
                         >
                           {loading ? 'Creating account...' : 'Register'}
                         </button>
@@ -108,7 +107,7 @@ const Register = () => {
                         <p className="mb-0 mr-2">Already registered?</p>
                         <Link
                           to="/login"
-                          className="inline-block rounded border-2 border-red-500 px-6 pb-1.5 pt-2 text-xs font-medium uppercase leading-normal text-red-500 transition duration-150 ease-in-out hover:border-red-600 hover:bg-neutral-500 hover:bg-opacity-10 hover:text-red-600 focus:border-red-600 focus:text-red-600 focus:outline-none focus:ring-0 active:border-red-700 active:text-red-700 dark:hover:bg-neutral-100 dark:hover:bg-opacity-10"
+                          className="ghost-btn inline-block rounded border-red-300 px-6 pb-1.5 pt-2 text-xs font-semibold uppercase leading-normal text-red-700"
                         >
                           Login
                         </Link>
@@ -117,10 +116,7 @@ const Register = () => {
                   </div>
                 </div>
 
-                <div
-                  className="flex items-center rounded-b-lg lg:w-6/12 lg:rounded-r-lg lg:rounded-bl-none"
-                  style={{ background: 'linear-gradient(to right, #ee7724, #d8363a, #dd3675, #b44593)' }}
-                >
+                <div className="auth-side flex items-center rounded-b-lg lg:w-6/12 lg:rounded-r-lg lg:rounded-bl-none">
                   <div className="px-4 py-6 text-white md:mx-6 md:p-12">
                     <h4 className="mb-6 text-xl font-semibold">Built for Software Teams</h4>
                     <p className="text-sm">

@@ -4,6 +4,9 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { connectToDatabase } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
+import projectRoutes from './routes/project.routes.js';
+import developerRoutes from './routes/developer.routes.js';
+import taskRoutes from './routes/task.routes.js';
 
 dotenv.config();
 
@@ -24,6 +27,9 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api/developers', developerRoutes);
+app.use('/api/tasks', taskRoutes);
 
 app.use((err, _req, res, _next) => {
   const message = err.message || 'Internal server error';
